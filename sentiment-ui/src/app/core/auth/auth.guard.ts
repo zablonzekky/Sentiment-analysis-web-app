@@ -1,4 +1,13 @@
-import { CanActivateFn } from '@angular/router';
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
 
-/** Route guard placeholder for authenticated routes. */
-export const authGuard: CanActivateFn = () => true;
+import { JwtService } from './jwt.service';
+
+export const authGuard: CanActivateFn = () => {
+  const jwtService = inject(JwtService);
+  const router = inject(Router);
+  if (jwtService.getToken()) {
+    return true;
+  }
+  return router.parseUrl('/auth/login');
+};

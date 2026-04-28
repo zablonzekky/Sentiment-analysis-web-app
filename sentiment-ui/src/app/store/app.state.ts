@@ -1,1 +1,5 @@
-export interface AppState {}
+import { SentimentState } from './sentiment/sentiment.reducer';
+
+export interface AppState {
+  sentiment: SentimentState;
+}

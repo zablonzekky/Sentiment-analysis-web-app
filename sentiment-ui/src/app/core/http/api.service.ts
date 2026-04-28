@@ -8,7 +8,11 @@ import { environment } from '../../../environments/environment';
 export class ApiService {
   private readonly http = inject(HttpClient);
 
-  public get<T>(endpoint: string): Observable<T> {
-    return this.http.get<T>(`${environment.apiBaseUrl}${endpoint}`);
+  public get<TResponse>(endpoint: string): Observable<TResponse> {
+    return this.http.get<TResponse>(`${environment.apiBaseUrl}${endpoint}`);
+  }
+
+  public post<TRequest, TResponse>(endpoint: string, payload: TRequest): Observable<TResponse> {
+    return this.http.post<TResponse>(`${environment.apiBaseUrl}${endpoint}`, payload);
   }
 }
